@@ -8,8 +8,7 @@
   "type": "module",
   "workspaces": [
     "registry/*",
-    "site",
-    "prototype-consumer"
+    "site"
   ],
   "scripts": {
     "build": "bunx --bun shadcn@latest build registry.json -o site/public/r",

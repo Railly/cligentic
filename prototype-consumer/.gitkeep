@@ -1,23 +1,20 @@
 # prototype-consumer
 
-This directory is a scratch space for testing `bunx shadcn add` against
-the local registry. It is gitignored except for this README.
+This directory is a scratch space for manual registry testing. The automated
+package.json-only flow lives in `scripts/e2e-package-json-registry.ts`.
 
 ## Usage
 
 ```bash
-# Terminal 1: build + serve via the site dev server
-cd ../site
-bun run dev   # serves site/public/r/* at http://localhost:3000
+cd ..
+bun run test:e2e:package-registry
+```
 
-# Terminal 2: simulate a real consumer
-cd prototype-consumer
-bun init -y
-echo '{"$schema":"https://ui.shadcn.com/schema.json","style":"default","rsc":false,"tsx":true,"tailwind":{"config":"","css":"","baseColor":"neutral","cssVariables":false},"aliases":{"components":"src/cli","utils":"src/cli/lib","lib":"src/cli/lib","hooks":"src/cli/hooks","ui":"src/cli/ui"}}' > components.json
+For a manual production check from any Bun project:
 
-# Note: registry.json now ships prod URLs, so registryDependencies will
-# resolve to https://cligentic.railly.dev. To test a fully local chain,
-# rebuild with the placeholder URL substituted, or rely on prod for deps:
-bunx shadcn@latest add http://localhost:3000/r/killswitch.json  # no deps, fully local
-bunx shadcn@latest add http://localhost:3000/r/next-steps.json  # local + prod deps
+```bash
+bunx --bun shadcn@latest registry add '@cligentic=https://cligentic.railly.dev/r/{name}.json'
+bunx --bun shadcn@latest search @cligentic
+bunx --bun shadcn@latest view @cligentic/trust-ladder
+bunx --bun shadcn@latest add @cligentic/trust-ladder
 ```

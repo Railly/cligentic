@@ -5,12 +5,12 @@ import { getHeroInstallCommand } from "../lib/registry";
 
 const HERO_STEPS: DemoStep[] = [
   {
-    command: "bunx shadcn add cligentic.railly.dev/r/json-mode.json",
+    command: "bunx --bun shadcn@latest add https://cligentic.railly.dev/r/json-mode.json",
     output: [
       { text: "  Installed dep: picocolors", type: "output" },
       { text: "  Created 2 files:", type: "output" },
-      { text: "    cli/platform/detect.ts", type: "accent" },
-      { text: "    cli/agent/json-mode.ts", type: "accent" },
+      { text: "    src/cli/platform/detect.ts", type: "accent" },
+      { text: "    src/cli/agent/json-mode.ts", type: "accent" },
     ],
   },
   {

@@ -115,7 +115,7 @@ export default async function OgImage() {
             fontWeight: 500,
           }}
         >
-          bunx shadcn add cligentic.railly.dev/r/next-steps.json
+          bunx --bun shadcn@latest add https://cligentic.railly.dev/r/next-steps.json
         </div>
         <div
           style={{

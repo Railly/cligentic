@@ -32,6 +32,25 @@ bunx --bun shadcn@latest add @cligentic/trust-ladder
 No `components.json` is required. The copied source and npm dependencies land
 in your project; cligentic is never added as a runtime dependency.
 
+## Install the agent skill
+
+Install the companion skill so your coding agent searches, evaluates, installs,
+and wires cligentic blocks instead of rebuilding CLI infrastructure from memory:
+
+```bash
+bunx --bun skills add Railly/cligentic --skill cligentic
+```
+
+For a one-off run without installing it:
+
+```bash
+bunx --bun skills use Railly/cligentic@cligentic
+```
+
+The skill treats registry installation as the default for TypeScript projects,
+preserves published contracts, and keeps direct URLs and raw TypeScript as
+fallbacks.
+
 ## Install one block without registry setup
 
 Every block is served as a raw `.ts` file. One curl, no tooling:

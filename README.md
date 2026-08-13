@@ -3,7 +3,7 @@
 Agents need CLIs with safe execution surfaces. cligentic ships the primitives (trust ladders, killswitches, audit logs, `--json` dual mode) as copy-paste TypeScript blocks you own completely.
 
 ```bash
-bunx shadcn@latest add https://cligentic.railly.dev/r/trust-ladder.json
+bunx --bun shadcn@latest add https://cligentic.railly.dev/r/trust-ladder.json
 ```
 
 ## Why
@@ -12,27 +12,49 @@ Every CLI I shipped to production reinvented the same primitives: trust gates, a
 
 shadcn model applied to CLI infrastructure. No runtime dependency, no framework lock-in. Install what you need, edit it freely, ship it.
 
-## Install one block
+## Use the registry in a project
+
+With `shadcn@4.18.0` or newer, register cligentic once. In projects without
+`components.json`, the CLI stores the registry in `package.json`.
+
+```bash
+bunx --bun shadcn@latest registry add '@cligentic=https://cligentic.railly.dev/r/{name}.json'
+```
+
+Then search, inspect, and install blocks by name:
+
+```bash
+bunx --bun shadcn@latest search @cligentic
+bunx --bun shadcn@latest view @cligentic/trust-ladder
+bunx --bun shadcn@latest add @cligentic/trust-ladder
+```
+
+No `components.json` is required. The copied source and npm dependencies land
+in your project; cligentic is never added as a runtime dependency.
+
+## Install one block without registry setup
 
 Every block is served as a raw `.ts` file. One curl, no tooling:
 
 ```bash
-curl -o src/agent/trust-ladder.ts https://cligentic.railly.dev/r/trust-ladder.ts
+curl -o src/cli/agent/trust-ladder.ts https://cligentic.railly.dev/r/trust-ladder.ts
 ```
 
 Or let the shadcn CLI place the files and resolve dependencies for you:
 
 ```bash
-bunx shadcn@latest add https://cligentic.railly.dev/r/trust-ladder.json
+bunx --bun shadcn@latest add https://cligentic.railly.dev/r/trust-ladder.json
 ```
 
-Either way you end up with:
+The shadcn flow resolves the dependency chain to:
 
 ```
-src/agent/
-  trust-ladder.ts     # TrustLevel enum (T0-T3) + approveGate() + renderPreview()
-  json-mode.ts        # --json flag detection + structured emit helpers
-  error-map.ts        # AppError with human message + actionable hint
+src/cli/
+  agent/
+    trust-ladder.ts   # TrustLevel enum (T0-T3) + approveGate() + renderPreview()
+    json-mode.ts      # --json flag detection + structured emit helpers
+  foundation/
+    error-map.ts      # AppError with human message + actionable hint
 ```
 
 `trust-ladder` needs `json-mode` and `error-map`, because the gate uses JSON-mode detection to know when to throw instead of prompt, and the error type to throw something structured. The CLI pulls those in automatically. With curl, fetch them too, or read the dependency list:
@@ -97,7 +119,7 @@ Browse all at [cligentic.railly.dev/blocks](https://cligentic.railly.dev/blocks)
 
 ## Stack
 
-Blocks are pure TypeScript. Registry follows the [shadcn registry schema](https://ui.shadcn.com/docs/registry). Anything that speaks `bunx shadcn add` works.
+Blocks are pure TypeScript. Registry follows the [shadcn registry schema](https://ui.shadcn.com/docs/registry). Anything that speaks `bunx --bun shadcn@latest add` works.
 
 The site is Next.js + Tailwind 4 + Shiki, deployed on Vercel.
 

@@ -14,7 +14,8 @@
   "scripts": {
     "build": "bunx --bun shadcn@latest build registry.json -o site/public/r",
     "check": "biome check --write .",
-    "format": "biome format --write ."
+    "format": "biome format --write .",
+    "test:e2e:package-registry": "bun scripts/e2e-package-json-registry.ts"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.2.0",

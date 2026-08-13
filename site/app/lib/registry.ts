@@ -108,7 +108,7 @@ export function getItemsByLayer(layer: string): RegistryItem[] {
  * The install command a user should copy to add a block.
  */
 export function getInstallCommand(item: RegistryItem): string {
-  return `bunx shadcn@latest add ${SITE_URL}/r/${item.name}.json`;
+  return `bunx --bun shadcn@latest add ${SITE_URL}/r/${item.name}.json`;
 }
 
 /**
@@ -117,5 +117,5 @@ export function getInstallCommand(item: RegistryItem): string {
  * registryDependencies chaining (auto-pulls json-mode).
  */
 export function getHeroInstallCommand(): string {
-  return `bunx shadcn@latest add ${SITE_URL}/r/next-steps.json`;
+  return `bunx --bun shadcn@latest add ${SITE_URL}/r/next-steps.json`;
 }

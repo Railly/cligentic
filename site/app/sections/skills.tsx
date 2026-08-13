@@ -23,7 +23,7 @@ export function Skills() {
           <p className="text-sm text-[color:var(--color-fg-muted)]">
             Routes intent to the right block and runs{" "}
             <code className="font-mono text-[12px] text-[color:var(--color-fg)]">
-              bunx shadcn add
+              bunx --bun shadcn@latest add
             </code>
             .
           </p>
